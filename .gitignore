@@ -1,0 +1,14 @@
+node_modules/
+out/
+# miks powstaje z nagrań i efektów: npm run dzwiek NN
+public/miks/
+# gotowe filmy są za duże na git, trzymaj je na dysku
+*.mp4
+# odrzucone ujęcia lektora
+odcinki/*/glos/ujecia/
+# próbki, archiwum i materiały źródłowe z rozmów, tylko na tym komputerze
+lokalne/
+.env
+*.env
+.DS_Store
+__pycache__/

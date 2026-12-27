@@ -1,0 +1,27 @@
+// Efekty dźwiękowe: nazwa pliku, opis po angielsku dla ElevenLabs, długość w sekundach (0,5–22). Nowy efekt: dopisz wiersz i uruchom npm run efekty.
+// jek.mp3 (przecina przekleństwa) jest wybranym nagraniem i nie ma tu opisu, żeby nikt nie nagrał go od nowa.
+export const OPISY = {
+  serce: ['Slow deep cinematic heartbeat, close and dry, steady, no music', 6],
+  ping: ['Single bright loud phone message notification ping, dry', 1],
+  pisze: ['Three soft quick bubble blips of a chat typing indicator, subtle', 0.8],
+  cofka: ['VHS tape fast rewind squeal with an abrupt mechanical stop', 1.2],
+  winda: ['Cheesy happy elevator bossa nova muzak, light organ and brushes, instrumental', 9],
+  pstryk: ['Old light switch click, failing electric buzz, bulb does not turn on', 1.2],
+  dron: ['Dark suspense thriller underscore, low rumbling drone with a slow ticking clock, no melody', 9],
+  stuk: ['Single pencil tap on a wooden clipboard, dry, close', 0.5],
+  ladowanie: ['Camera flash capacitor charging, thin electronic whine quickly rising in pitch', 1.6],
+  blysk: ['Old camera flash bulb pop, loud burst, then faint tinny ear ringing fading out', 2.4],
+  zarowka: ['Light bulb turning on with a bright cartoon idea ding', 1],
+  powiad: ['Many different phone notification pings overlapping and accelerating, anxious, crowded, no music', 6],
+  smutek: ['Soft melancholic low synth pad, minimal, slow, sparse, instrumental', 9],
+  marker: ['Marker pen squeaking on paper, two quick strokes', 0.9],
+  akord: ['One warm gentle acoustic guitar chord, ringing out', 2.2],
+  uderzenie: ['Comic over-dramatic orchestral hit sting, short', 1.4],
+  lont: ['Pressure cooker about to burst: hissing steam and a kettle whistle rising quickly in pitch and volume, rattling metal, no explosion', 1.6],
+  eksplozja: ['Massive heavy cinematic explosion, brutal instant attack, deep sub bass boom, long rumbling tail with falling debris', 5],
+  bum: ['Short punchy heavy explosion hit, deep bass, dry, instant attack', 1.2],
+  ogien: ['Huge roaring fire, intense flames, constant, no music', 6],
+  zgasl: ['Big fire suddenly extinguished: long steam hiss fading out, then one tiny ember crackle', 2],
+  swist: ['Quick light cartoon whoosh', 0.6],
+  pop: ['Single soft cartoon bubble pop, dry', 0.5],
+};

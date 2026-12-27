@@ -1,0 +1,30 @@
+{
+  "name": "ocwk",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Animowane rolki „O co wam qrwa chodzi?” robione w kodzie (Remotion)",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "nowy": "node skrypty/nowy.mjs",
+    "glos": "node skrypty/glos.mjs",
+    "ujecia": "node skrypty/ujecia.mjs",
+    "wybierz": "node skrypty/wybierz.mjs",
+    "mowa": "node skrypty/mowa.mjs",
+    "dzwiek": "node skrypty/dzwiek.mjs",
+    "efekty": "node skrypty/efekty.mjs",
+    "klatki": "node skrypty/klatki.mjs",
+    "film": "node skrypty/film.mjs",
+    "studio": "node skrypty/studio.mjs",
+    "typy": "node skrypty/typy.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.529",
+    "@remotion/cli": "4.0.529",
+    "@remotion/google-fonts": "4.0.529",
+    "@remotion/renderer": "4.0.529",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.529"
+  },
+  "devDependencies": {"@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "typescript": "^5.8.0"}
+}

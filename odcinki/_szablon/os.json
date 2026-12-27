@@ -1,0 +1,216 @@
+{
+ "fps": 30,
+ "klatek": 777,
+ "sceny": [
+  [
+   0,
+   140
+  ],
+  [
+   140,
+   301
+  ],
+  [
+   301,
+   534
+  ],
+  [
+   534,
+   632
+  ],
+  [
+   632,
+   777
+  ]
+ ],
+ "z": {
+  "pisze": 50,
+  "odp": 77,
+  "karta": 173,
+  "pytam": 261,
+  "zdjecia": 306,
+  "klikaja": 341,
+  "lont": 383,
+  "bum": 408,
+  "zgasl": 505,
+  "komu": 634,
+  "a": 673,
+  "b": 682,
+  "masz": 699,
+  "petla": 763
+ },
+ "usta": "---eeoo-eeeeeeeeaaffff--aa--eeee--------eeee------------------------------------------------------------------------------------------------------eeeoooeeaaa---eeeaaaaa--------ooooeeeaaa-------eeeeeeaaaaeeeaaaa--eeeaaee-----ffoo--aaeeaaa------eeeeaa------eeaaa---oo-eeee------eeaa------eeaaa-------------------------------------------------------------------------------------------------------------------------------eee-eeeee-eee-------eefffaaa-aaaaeee---eeeeeee------eeeeeeoo----eee-ee---eeeeaaa-----------------------------------------------------------------------oo---eeeffff-----eeee-------eeeffaaaeeeoooeeeeee----------------------ee---eeeoo-ooooaaaaeeeooo---------eeeeaaaee-eee-eeeaaaaa-------eeeeee-eeeeaa----eeeeeaaeeeeeeeeeaaeeeee-----------------------------------",
+ "linie": [
+  {
+   "id": "1a",
+   "s": 1,
+   "kto": "JA",
+   "od": 2,
+   "do": 46,
+   "frazy": [
+    {
+     "t": "To jak się wabi ten pies?",
+     "od": 2,
+     "do": 43
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "1b",
+   "s": 1,
+   "kto": "ONA",
+   "od": 79,
+   "do": 125,
+   "frazy": [
+    {
+     "t": "Nie wiem, to pies kolegi.",
+     "od": 82,
+     "do": 123
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "2",
+   "s": 2,
+   "kto": "JA",
+   "od": 146,
+   "do": 292,
+   "frazy": [
+    {
+     "t": "Cofnijmy się.",
+     "od": 146,
+     "do": 167
+    },
+    {
+     "t": "Ola, dwadzieścia dziewięć lat.",
+     "od": 176,
+     "do": 218
+    },
+    {
+     "t": "W opisie: kocham psy.",
+     "od": 224,
+     "do": 259
+    },
+    {
+     "t": "No to pytam o psa.",
+     "od": 263,
+     "do": 291
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "3a",
+   "s": 3,
+   "kto": "ONA",
+   "od": 307,
+   "do": 379,
+   "frazy": [
+    {
+     "t": "Pożyczam go do zdjęć.",
+     "od": 307,
+     "do": 339
+    },
+    {
+     "t": "Faceci lepiej klikają.",
+     "od": 342,
+     "do": 377
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "3b",
+   "s": 3,
+   "kto": "JA",
+   "od": 418,
+   "do": 503,
+   "frazy": [
+    {
+     "t": "To ja kurwa",
+     "od": 418,
+     "do": 445
+    },
+    {
+     "t": "idę na randkę,",
+     "od": 447,
+     "do": 463
+    },
+    {
+     "t": "z tobą",
+     "od": 471,
+     "do": 481
+    },
+    {
+     "t": "czy z psem?!",
+     "od": 483,
+     "do": 501
+    }
+   ],
+   "jek": [
+    430,
+    438
+   ]
+  },
+  {
+   "id": "4",
+   "s": 4,
+   "kto": "JA",
+   "od": 549,
+   "do": 619,
+   "frazy": [
+    {
+     "t": "O co wam",
+     "od": 569,
+     "do": 581
+    },
+    {
+     "t": "kurwa chodzi?",
+     "od": 586,
+     "do": 616
+    }
+   ],
+   "jek": [
+    589,
+    597
+   ]
+  },
+  {
+   "id": "5",
+   "s": 5,
+   "kto": "JA",
+   "od": 635,
+   "do": 745,
+   "frazy": [
+    {
+     "t": "Komu tu odwaliło:",
+     "od": 640,
+     "do": 663
+    },
+    {
+     "t": "jej",
+     "od": 674,
+     "do": 681
+    },
+    {
+     "t": "czy mnie?",
+     "od": 683,
+     "do": 694
+    },
+    {
+     "t": "Masz lepszą?",
+     "od": 700,
+     "do": 715
+    },
+    {
+     "t": "Dawaj w komentarzu.",
+     "od": 720,
+     "do": 742
+    }
+   ],
+   "jek": null
+  }
+ ]
+}

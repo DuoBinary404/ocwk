@@ -1,0 +1,499 @@
+{
+ "fps": 30,
+ "klatek": 1741,
+ "sceny": [
+  [
+   0,
+   116
+  ],
+  [
+   116,
+   321
+  ],
+  [
+   321,
+   506
+  ],
+  [
+   506,
+   701
+  ],
+  [
+   701,
+   974
+  ],
+  [
+   974,
+   1363
+  ],
+  [
+   1363,
+   1597
+  ],
+  [
+   1597,
+   1741
+  ]
+ ],
+ "z": {
+  "kropki1": 45,
+  "kropki1x": 58,
+  "kropki2": 64,
+  "kropki2x": 75,
+  "nie": 82,
+  "cofka": 116,
+  "karta": 155,
+  "przesun": 223,
+  "para": 232,
+  "pstryk": 293,
+  "znalazl": 379,
+  "pisze1": 414,
+  "pisze1x": 426,
+  "pisze2": 431,
+  "fejczur": 443,
+  "jakoja": 508,
+  "x1": 620,
+  "x2": 650,
+  "v3": 680,
+  "legit": 703,
+  "laduj": 767,
+  "blysk": 821,
+  "zarowka": 893,
+  "kasiawraca": 942,
+  "pytanie": 979,
+  "nonie": 1033,
+  "zboki": 1065,
+  "znika": 1168,
+  "lont": 1173,
+  "bum": 1198,
+  "zgasl": 1333,
+  "jakmam": 1365,
+  "kreska": 1421,
+  "sandra": 1429,
+  "oco": 1511,
+  "komu": 1599,
+  "a": 1638,
+  "b": 1647,
+  "masz": 1664,
+  "petla": 1728
+ },
+ "usta": "---aa--aa-eeaaeeeeeaaeeeeeeeeeeeeeeeeaaa--------------------------------------------------------------------------------------eeeoofffaaee-eeeaaaaaa----------eeeaaeeaaaaa-------eeeeeeaaaa-eeeeee-eeeeeee----eeeeaaeeeeaa-------aaeeeaa------oooee--aaaooeeaa------eeeeefffffeeaaa---aaeeaa-eeaa-ee-eeeee---ee--eeee------------------eeeooee----eee-eeeeeaaaa-ffeeeeeeeeeeeeeeeeeeeeee----aaa-eeeooeefffaa---eeeeeoooo---------------------------------------------------------------------------------------------------------------------------------------------------------------------aaaaeeeaaa-----------eeeeeaaaeeeeeeeeaaaaeeeeeeeeaa--------aa-aaa-eeee-eeeeeeeaaa-----aaaeeaaeeeeeeeeooooaafffaaeeeee---------------------------------------------------------ffeeeeeeeeaaa---------eeeooeeee-eeeoooo------eeeeeeaaffooee---------aa---eeaa-----------oooeeooo-eeeeeefffeee------------------eee-eeeeeaaaaeeaaee-------eee--aaaa--------eeaa--ee-eee-fffeeeaaaa-eeee---ee-eeeaaeeeaaaaa----------------oooooooeeaaeeee--eeeeeeeee---eeeaaeeeeeeoo-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------eee-eeeaa-eeeooo------eeee-oooeeeeaaaeee---eeeeeaa-eeeeeaaaa------eeeee--ee-eee--aaeeeeeeaaaa-eeoooooffaaffaaeeeooeeeaa------------------------------------------eeeoo-eeeaaee----eeeeeeeeaa-aaeeeeaaaaeeeaaaeeee---------------------------------------------eeeoo----ee----------eeee-eeeooeeaa-----------------------------------ooo--eee-fff------eeoo------eeefffaa-eeeooeeeeeee----------------------oooo-eeeoooooffffaaeeooo----------eeeeaaee-eee--eeaaaaa--------eeeeee-eeeaaa----eeeeeeeeffeee-eeeeeeeoo----------------------------------",
+ "linie": [
+  {
+   "id": "1a",
+   "s": 1,
+   "kto": "JA",
+   "od": 2,
+   "do": 42,
+   "frazy": [
+    {
+     "t": "Imię się chociaż zgadza?",
+     "od": 2,
+     "do": 40
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "1b",
+   "s": 1,
+   "kto": "ONA",
+   "od": 84,
+   "do": 98,
+   "frazy": [
+    {
+     "t": "Nie.",
+     "od": 92,
+     "do": 97
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "2",
+   "s": 2,
+   "kto": "JA",
+   "od": 125,
+   "do": 311,
+   "frazy": [
+    {
+     "t": "Cofnijmy się.",
+     "od": 127,
+     "do": 148
+    },
+    {
+     "t": "Kasia, dwadzieścia siedem lat.",
+     "od": 158,
+     "do": 201
+    },
+    {
+     "t": "Ładna, miła, odpisuje.",
+     "od": 207,
+     "do": 253
+    },
+    {
+     "t": "Już wtedy powinna mi się",
+     "od": 260,
+     "do": 289
+    },
+    {
+     "t": "zapalić lampka.",
+     "od": 290,
+     "do": 308
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "3a",
+   "s": 3,
+   "kto": "JA",
+   "od": 326,
+   "do": 410,
+   "frazy": [
+    {
+     "t": "Coś mi nie grało w tych zdjęciach.",
+     "od": 327,
+     "do": 376
+    },
+    {
+     "t": "I już wiem co.",
+     "od": 380,
+     "do": 407
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "3b",
+   "s": 3,
+   "kto": "ONA",
+   "od": 444,
+   "do": 499,
+   "frazy": [
+    {
+     "t": "To był fejczur od samego początku.",
+     "od": 444,
+     "do": 498
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "4a",
+   "s": 4,
+   "kto": "ONA",
+   "od": 509,
+   "do": 564,
+   "frazy": [
+    {
+     "t": "Ale pisać, to piszę jako ja.",
+     "od": 510,
+     "do": 563
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "4b",
+   "s": 4,
+   "kto": "JA",
+   "od": 572,
+   "do": 692,
+   "frazy": [
+    {
+     "t": "Aha.",
+     "od": 573,
+     "do": 582
+    },
+    {
+     "t": "Czyli zdjęcia cudze,",
+     "od": 594,
+     "do": 624
+    },
+    {
+     "t": "imię też cudze,",
+     "od": 632,
+     "do": 653
+    },
+    {
+     "t": "ale literówki własne.",
+     "od": 660,
+     "do": 689
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "5a",
+   "s": 5,
+   "kto": "ONA",
+   "od": 704,
+   "do": 742,
+   "frazy": [
+    {
+     "t": "Na Insta jestem legit.",
+     "od": 706,
+     "do": 739
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "5b",
+   "s": 5,
+   "kto": "JA",
+   "od": 746,
+   "do": 808,
+   "frazy": [
+    {
+     "t": "Wchodzę.",
+     "od": 747,
+     "do": 759
+    },
+    {
+     "t": "Lustro,",
+     "od": 770,
+     "do": 785
+    },
+    {
+     "t": "telefon",
+     "od": 792,
+     "do": 808
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "5c",
+   "s": 5,
+   "kto": "JA",
+   "od": 812,
+   "do": 857,
+   "frazy": [
+    {
+     "t": "i lampa prosto w twarz.",
+     "od": 816,
+     "do": 855
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "5d",
+   "s": 5,
+   "kto": "JA",
+   "od": 873,
+   "do": 965,
+   "frazy": [
+    {
+     "t": "Nie zczaiła,",
+     "od": 875,
+     "do": 891
+    },
+    {
+     "t": "że ma lampę.",
+     "od": 892,
+     "do": 908
+    },
+    {
+     "t": "Lepiej ją widziałem,",
+     "od": 916,
+     "do": 940
+    },
+    {
+     "t": "jak była Kasią.",
+     "od": 942,
+     "do": 964
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "6a",
+   "s": 6,
+   "kto": "JA",
+   "od": 980,
+   "do": 1023,
+   "frazy": [
+    {
+     "t": "Uważasz, że to w porządku?",
+     "od": 980,
+     "do": 1022
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "6b",
+   "s": 6,
+   "kto": "ONA",
+   "od": 1034,
+   "do": 1169,
+   "frazy": [
+    {
+     "t": "No nie.",
+     "od": 1036,
+     "do": 1049
+    },
+    {
+     "t": "Ale jak miałam swoje zdjęcia,",
+     "od": 1054,
+     "do": 1095
+    },
+    {
+     "t": "pisało tylu zboków,",
+     "od": 1102,
+     "do": 1133
+    },
+    {
+     "t": "że aż usunęłam konto.",
+     "od": 1136,
+     "do": 1168
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "6c",
+   "s": 6,
+   "kto": "JA",
+   "od": 1208,
+   "do": 1331,
+   "frazy": [
+    {
+     "t": "To na chuj ustawiasz",
+     "od": 1210,
+     "do": 1248
+    },
+    {
+     "t": "półnagie zdjęcie modelki,",
+     "od": 1250,
+     "do": 1280
+    },
+    {
+     "t": "jak ci przeszkadzają",
+     "od": 1283,
+     "do": 1302
+    },
+    {
+     "t": "losowe falusy!!!",
+     "od": 1304,
+     "do": 1327
+    }
+   ],
+   "jek": [
+    1223,
+    1231
+   ]
+  },
+  {
+   "id": "7a",
+   "s": 7,
+   "kto": "JA",
+   "od": 1366,
+   "do": 1419,
+   "frazy": [
+    {
+     "t": "To jak mam się do ciebie zwracać?",
+     "od": 1370,
+     "do": 1420
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "7b",
+   "s": 7,
+   "kto": "ONA",
+   "od": 1430,
+   "do": 1453,
+   "frazy": [
+    {
+     "t": "Sandra.",
+     "od": 1435,
+     "do": 1451
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "7c",
+   "s": 7,
+   "kto": "JA",
+   "od": 1460,
+   "do": 1501,
+   "frazy": [
+    {
+     "t": "Miło mi.",
+     "od": 1462,
+     "do": 1474
+    },
+    {
+     "t": "Po raz drugi.",
+     "od": 1482,
+     "do": 1498
+    }
+   ],
+   "jek": null
+  },
+  {
+   "id": "7d",
+   "s": 7,
+   "kto": "JA",
+   "od": 1514,
+   "do": 1583,
+   "frazy": [
+    {
+     "t": "O co wam",
+     "od": 1534,
+     "do": 1546
+    },
+    {
+     "t": "kurwa chodzi?",
+     "od": 1551,
+     "do": 1581
+    }
+   ],
+   "jek": [
+    1554,
+    1562
+   ]
+  },
+  {
+   "id": "9",
+   "s": 9,
+   "kto": "JA",
+   "od": 1600,
+   "do": 1710,
+   "frazy": [
+    {
+     "t": "Komu tu odwaliło:",
+     "od": 1604,
+     "do": 1628
+    },
+    {
+     "t": "jej",
+     "od": 1639,
+     "do": 1646
+    },
+    {
+     "t": "czy mnie?",
+     "od": 1648,
+     "do": 1659
+    },
+    {
+     "t": "Masz lepszą?",
+     "od": 1665,
+     "do": 1679
+    },
+    {
+     "t": "Dawaj w komentarzu.",
+     "od": 1684,
+     "do": 1706
+    }
+   ],
+   "jek": null
+  }
+ ]
+}
