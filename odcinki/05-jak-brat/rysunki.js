@@ -1,19 +1,15 @@
-// Rysunki tylko do odcinka 5: restauracja, dania, rachunki, ulica pod domem, portret rodzinny.
+// Rysunki tylko do odcinka 5: dania, rachunki, ulica pod domem, portret rodzinny.
 import {INK, KREM, O, ZOL, los, svg, tlo} from '../../silnik/rysunki';
 import {karolina, loki, osoba} from '../../silnik/obsada';
 import {prowadzacy} from '../../silnik/postac';
+import {kieliszek, talerzyk} from '../../silnik/miejsca';
 
 const SKORA = '#F6B791';
-export const kieliszek = (x, y, s, k = '#8E1F3C', o = 0) => `<g transform="translate(${x} ${y}) rotate(${o}) scale(${s})"><path d="M-46 -150 C -52 -60 -30 -40 0 -38 C 30 -40 52 -60 46 -150 Z" fill="#DDEBFA" fill-opacity=".45" ${O(9)}/><path d="M-46 -112 C -46 -62 -26 -48 0 -46 C 26 -48 46 -62 46 -112 C 20 -104 -20 -120 -46 -112 Z" fill="${k}"/><path d="M0 -38 V 24 M -36 28 H 36" ${O(12)}/></g>`;
 
 /** Profilowe Karoliny: bar i kieliszek, 500 × 810. */
 export const zdjecieKaroliny = `<g><rect width="500" height="810" fill="#5A2440"/><path d="M0 210 H 500 M 0 380 H 500" stroke="#2E1226" stroke-width="22"/>${Array.from({length: 14}, (_, i) => `<path d="M${20 + (i % 7) * 72} ${(i < 7 ? 200 : 370)} v -96 q 0 -14 10 -20 v -30 h 22 v 30 q 10 6 10 20 v 96 Z" fill="${['#3E8E6B', '#E9B872', '#8E1F3C', '#5B7BD6'][i % 4]}" ${O(7)}/>`).join('')}<circle cx="250" cy="430" r="250" fill="#FF9A4F" opacity=".22"/><g transform="translate(-34 150) scale(.68)">${karolina({nastroj: 'usmiech', powieki: 'pol', patrz: [4, 4], brwi: [[0, -8, 0], [0, -12, 0]], glowa: [0, 0, 5]}, 'zk')}</g>${kieliszek(420, 600, 1)}<path d="M392 566 C 376 548 398 532 418 540 L 452 544 C 468 552 462 572 446 574 L 412 582 C 398 584 394 576 392 566 Z" fill="${SKORA}" ${O(8)}/></g>`;
 
-// ---------------------------------------------------------------- restauracja
-export const restauracja = (f) => tlo('#2A0F22', '#4A1830', '#FF9A4F', 560, 1150, .5) + svg(`<g filter="url(#drga)"><path d="M-40 880 H 1120" stroke="#1B0A18" stroke-width="16"/>${Array.from({length: 13}, (_, i) => `<path d="M${-20 + i * 92} 900 V 1400" stroke="#3A1428" stroke-width="10"/>`).join('')}${[270, 810].map((x) => `<path d="M${x} -40 V 70" ${O(9)}/><path d="M${x - 70} 150 C ${x - 60} 80 ${x + 60} 80 ${x + 70} 150 Z" fill="#E9B872" ${O(10)}/><ellipse cx="${x}" cy="152" rx="34" ry="12" fill="#FFF3A8"/><ellipse cx="${x}" cy="200" rx="220" ry="150" fill="#FFC95C" opacity=".14"/>`).join('')}</g>`);
-export const swieca = (f, x, y) => `<ellipse cx="${x}" cy="${y - 130}" rx="${(90 + 8 * Math.sin(f * .7)).toFixed(0)}" ry="100" fill="#FFC95C" opacity=".22"/><rect x="${x - 17}" y="${y - 96}" width="34" height="96" rx="6" fill="#FFF6EE" ${O(9)}/><path d="M${x} ${y - 98} C ${x - 26} ${y - 124} ${(x - 4 + 5 * Math.sin(f * .6)).toFixed(0)} ${y - 144} ${(x + 6 * Math.sin(f * .5)).toFixed(0)} ${y - 168} C ${x + 14} ${y - 142} ${x + 26} ${y - 122} ${x} ${y - 98} Z" fill="#FFB02E" ${O(7)}/>`;
-export const obrus = (dy = 0) => `<g transform="translate(0 ${dy.toFixed(0)})"><path d="M-60 1390 H 1140 V 2060 H -60 Z" fill="#E9DDF0" ${O(13)}/><path d="M-60 1390 H 1140 V 1438 H -60 Z" fill="#FFF6EE" ${O(11)}/>${Array.from({length: 9}, (_, i) => `<path d="M${30 + i * 132} 1450 C ${10 + i * 132} 1600 ${50 + i * 132} 1760 ${24 + i * 132} 1990" fill="none" stroke="#C9B6D6" stroke-width="9" stroke-linecap="round"/>`).join('')}</g>`;
-const talerzyk = (wn, r = 104) => `<ellipse cx="0" cy="16" rx="${r}" ry="25" fill="#FFF6EE" ${O(9)}/><ellipse cx="0" cy="10" rx="${r * .7}" ry="14" fill="#E7DDF0"/>${wn}`;
+// ---------------------------------------------------------------- stół i rachunki
 /** Dania, środek talerza w (0, 0). */
 export const DANIA = {
   tatar: talerzyk(`<path d="M-54 6 C -60 -40 60 -40 54 6 C 30 16 -30 16 -54 6 Z" fill="#C23A4B" ${O(8)}/><ellipse cx="0" cy="-32" rx="24" ry="13" fill="#FFD23E" ${O(6)}/><path d="M-36 -8 h8 M-12 0 h8 M20 -6 h8 M34 4 h6" stroke="#F2A0A8" stroke-width="7" stroke-linecap="round"/>`),

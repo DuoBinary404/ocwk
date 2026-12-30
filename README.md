@@ -56,7 +56,8 @@ silnik/      wspólne dla wszystkich odcinków
   postac.js    prowadzący: miny, usta, popiół, pasek cenzury
   bohaterka.js bohaterka: te same miny i usta, do tego okulary i filtr z psem
   norbert.js   Norbert z odcinka 2, w odcinku 3 kolega z autem
-  obsada.js    postacie z odcinków 4–6: Igor, Damian, Karolina, mama, babcia, pies, i dodatki na głowę
+  obsada.js    postacie z odcinków 4–8: Igor, Damian, Karolina, mama, babcia, pies, Hubert, duch byłej, kelner, Magda, i dodatki na głowę
+  miejsca.js   restauracja, stół z obrusem, świeca, kieliszek, dłoń, mały telefon
   przejscia.js kaseta „Cofnijmy się”
   rysunki.js   dymki, napisy, telefon z „cringerem”, tła, ruch, kamera
   wybuch.js    eksplozja, znak rozpoznawczy kanału

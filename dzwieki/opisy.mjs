@@ -45,5 +45,11 @@ export const OPISY = {
   szczek: ['One short happy bark of a medium sized dog, dry', 0.5],
   zegar: ['Old wall clock ticking slowly in a silent room, tense, no music', 5],
   telefon: ['Mobile phone vibrating on a wooden table with a simple cheerful ringtone, no melody from any known song', 2.5],
+  leje: ['Wine poured from a bottle into a glass, gentle glugging, dry, close', 1.8],
+  duch: ['Soft ghostly glass chime with a short airy shimmer, magical, comedic, not scary', 1.1],
+  talerz: ['Heavy ceramic plate set down firmly on a table with a tablecloth, dry', 0.6],
+  papier: ['Gift wrapping paper ripped open quickly, crisp, dry, close', 1],
+  balony: ['Five party balloons popping one after another, quick, sharp, dry', 1.6],
+  chlupie: ['Liquid sloshing in a half full plastic canister, two heavy slosh sounds, dry', 1],
   swierszcz: ['Quiet night, single cricket chirping, awkward silence, no music', 3],
 };

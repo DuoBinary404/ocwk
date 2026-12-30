@@ -7,7 +7,8 @@ import {scenaPytania} from '../../silnik/pytanie';
 import {narzedzia} from '../../silnik/scena';
 import {kaseta} from '../../silnik/przejscia';
 import {INK, KREM, O, ZOL, dymek, ekran, io, kamera, los, mi, mowi, napis, skok, svg, telefon, tlo, winieta, wstrzas, zak, zdjecie} from '../../silnik/rysunki';
-import {NA_GLOWIE, chmurka, chochla, fruwa, jadalnia, kalendarz, lyzka, nalewa, polaroid, reka, rosol, stol, stolek, szczoteczki, teczka, telefonik, wSwetrach, waza, zPsem, zdjecieDamiana} from './rysunki';
+import {reka, telefonik} from '../../silnik/miejsca';
+import {NA_GLOWIE, chmurka, chochla, fruwa, jadalnia, kalendarz, lyzka, nalewa, polaroid, rosol, stol, stolek, szczoteczki, teczka, wSwetrach, waza, zPsem, zdjecieDamiana} from './rysunki';
 
 export {os};
 const n = narzedzia(os, {kto: 'ONA', postac: bohaterka, zamiany: {'trzydzieści trzy lata': '33 lata', 'Sto dwadzieścia osób': '120 osób'}}), m = narzedzia(os);

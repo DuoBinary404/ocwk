@@ -6,7 +6,8 @@ import {kartaProwadzacego, scenaPytania} from '../../silnik/pytanie';
 import {narzedzia} from '../../silnik/scena';
 import {kaseta} from '../../silnik/przejscia';
 import {INK, KREM, O, ROZ, ZOL, dymek, ekran, io, kamera, los, mi, mowi, napis, skok, svg, telefon, tlo, winieta, wstrzas, zak, zdjecie} from '../../silnik/rysunki';
-import {DANIA, kieliszek, klepanie, kranowka, obrus, portfel, portret, pudelko, rachunek, restauracja, serpentyna, swieca, ulica, zdjecieKaroliny} from './rysunki';
+import {kieliszek, obrus, restauracja, swieca} from '../../silnik/miejsca';
+import {DANIA, klepanie, kranowka, portfel, portret, pudelko, rachunek, serpentyna, ulica, zdjecieKaroliny} from './rysunki';
 
 export {os};
 const n = narzedzia(os, {zamiany: {'dwadzieścia osiem lat': '28 lat', 'Sto osiemdziesiąt siedem złotych': '187 złotych'}});
