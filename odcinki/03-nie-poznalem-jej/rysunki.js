@@ -1,5 +1,5 @@
 // Rysunki tylko do tego odcinka: Wiola (na zdjęciu i dziś), kawiarnia, sernik, auto, cegły.
-import {INK, KREM, O, ZOL, dymek, los, svg, tlo} from '../../silnik/rysunki';
+import {INK, KREM, O, ZOL, los, svg, tlo} from '../../silnik/rysunki';
 import {USTA, oczy, prowadzacy} from '../../silnik/postac';
 import {norbert} from '../../silnik/norbert';
 
@@ -60,6 +60,4 @@ export const jejTelefon = (x, y, pika = -1) => { const h = pika >= 0 ? 46 * Math
 export const lada = (dy = 0) => `<g transform="translate(0 ${dy.toFixed(0)})"><rect x="-60" y="1392" width="1200" height="640" fill="#4A2436" ${O(13)}/><path d="M-60 1362 H 1140 V 1428 H -60 Z" fill="#8A4F3C" ${O(12)}/><path d="M-20 1384 H 380 M 460 1396 H 1100" stroke="#B0705A" stroke-width="8" stroke-linecap="round"/><path d="M120 1450 V 1960 M 420 1450 V 1960 M 720 1450 V 1960 M 1000 1450 V 1960" stroke="#331626" stroke-width="10"/></g>`;
 /** Tablica z menu, która zasłania Wiolę. */
 export const tablica = (dx = 0, o = 0) => svg(`<g filter="url(#drga)" transform="translate(${dx.toFixed(0)} 0) rotate(${o.toFixed(1)} 800 1370)"><rect x="566" y="826" width="470" height="556" rx="18" fill="#7A4630" ${O(13)}/><rect x="596" y="856" width="410" height="488" fill="#22302C" ${O(8)}/><text x="800" y="940" text-anchor="middle" font-family="Titan One" font-size="58" fill="#FFF3DC">dziś</text><text x="800" y="1034" text-anchor="middle" font-family="Titan One" font-size="92" fill="#FFE15A">sernik</text><g transform="translate(800 1150) scale(1.05)">${talerz(0, 0)}</g><text x="800" y="1296" text-anchor="middle" font-family="Titan One" font-size="60" fill="#FFF3DC">19 zł</text></g>`);
-/** Biały dymek z ogonkiem po prawej: Wiola mówi na żywo. */
-export const mowi = (t, o) => dymek(t, {moje: true, ...o}).replace('background:linear-gradient(100deg,#FD267A,#FF6036);color:#fff', `background:#FFF6EE;color:${INK}`);
 export const cegla = (x, y, t, o = 0, s = 1) => `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${o.toFixed(1)}) scale(${s.toFixed(3)})"><rect x="-136" y="-52" width="272" height="104" rx="12" fill="#D9603B" ${O(12)}/><path d="M-122 -36 H 116" stroke="#F29A72" stroke-width="9" stroke-linecap="round"/><text y="16" text-anchor="middle" font-family="Titan One" font-size="${t.length > 9 ? 30 : 46}" fill="#fff" stroke="${INK}" stroke-width="9" paint-order="stroke" stroke-linejoin="round">${t}</text></g>`;

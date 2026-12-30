@@ -4,8 +4,8 @@ import {dymZGlowy, lont, scenaWybuchu} from '../../silnik/wybuch';
 import {kartaProwadzacego, scenaPytania} from '../../silnik/pytanie';
 import {narzedzia} from '../../silnik/scena';
 import {kaseta} from '../../silnik/przejscia';
-import {INK, KREM, O, ROZ, ZOL, dymek, ekran, io, kamera, los, mi, napis, pisze, skok, svg, telefon, tlo, winieta, wstrzas, zak, zdjecie} from '../../silnik/rysunki';
-import {auto, cegla, jejTelefon, kawiarnia, lada, mowi, reka, rekaZGory, tablica, talerz, wiola, zdjecieWioli, zdjecieZAutem, zdjecieZKolega} from './rysunki';
+import {INK, KREM, O, ROZ, ZOL, dymek, ekran, io, kamera, los, mi, mowi, napis, pisze, skok, svg, telefon, tlo, winieta, wstrzas, zak, zdjecie} from '../../silnik/rysunki';
+import {auto, cegla, jejTelefon, kawiarnia, lada, reka, rekaZGory, tablica, talerz, wiola, zdjecieWioli, zdjecieZAutem, zdjecieZKolega} from './rysunki';
 
 export {os};
 const n = narzedzia(os, {zamiany: {'dwadzieścia dziewięć lat': '29 lat'}});
