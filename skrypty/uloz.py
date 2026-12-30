@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 SR, FPS = 44100, 30
 P = pathlib.Path(__file__).resolve().parent.parent; OD = (P / sys.argv[1]).resolve(); SUR = OD / 'glos'; SFX = P / 'dzwieki'; MIKS = P / 'public' / 'miks' / f'{OD.name}.m4a'
-TEMPO = {'JA': (1.22, 1.38), 'ONA': (1.12, 1.26)}; ZNAKI = 17.5; PAUZA = .13                         # najdłuższa cisza wewnątrz kwestii, w sekundach nagrania
+TEMPO = {'JA': (1.22, 1.38), 'ONA': (1.12, 1.26), 'ON': (1.12, 1.26)}; ZNAKI = 17.5; PAUZA = .13                         # najdłuższa cisza wewnątrz kwestii, w sekundach nagrania
 KW = json.loads(subprocess.run(['node', '--input-type=module', '-e', 'import(process.argv[1]).then((m) => process.stdout.write(JSON.stringify(m.KWESTIE)))', (OD / 'kwestie.mjs').as_uri()], capture_output=True, check=True).stdout.decode('utf8'))
 TEL = ',highpass=f=350,lowpass=f=3200,acompressor=threshold=-22dB:ratio=4,volume=1.2'                 # styl 'telefon': głosówka
 brak = [k['id'] for k in KW if not (SUR / f"{k['id']}.mp3").exists()]
@@ -16,6 +16,9 @@ for k in KW:
     t = k['t'].replace('|', '')
     if len(re.findall('kurw|chuj', t.lower())) > 1: sys.exit(f"{k['id']}: dwa przekleństwa w jednej kwestii. Podziel ją na dwie, bo jęk wchodzi raz na kwestię.")
     if ''.join(json.loads((SUR / f"{k['id']}.json").read_text('utf8'))['znaki']) != t: sys.exit(f"{k['id']}: nagranie ma inny tekst niż kwestie.mjs. Uruchom: npm run glos {OD.name}")
+# dzwiek.py odcinka wczytany od razu: może mieć TWARZE = ['ONA'] (kto oprócz JA rusza ustami w kadrze) i TEMPO = {'ONA': (1.2, 1.36)}
+sp = importlib.util.spec_from_file_location('dzwiek', OD / 'dzwiek.py'); sys.dont_write_bytecode = True; dz = importlib.util.module_from_spec(sp); sp.loader.exec_module(dz)
+TWARZE = getattr(dz, 'TWARZE', []); TEMPO |= getattr(dz, 'TEMPO', {})
 rms = lambda x: float(np.sqrt(np.mean(np.square(x)) + 1e-12))
 def ff(we=None, af='anull', wej=None):
     a = ['ffmpeg', '-v', 'error'] + (['-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-'] if wej is not None else ['-i', str(we)]) + ['-af', af, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-']
@@ -70,12 +73,12 @@ def kwestia(k):
     lit = [(txt[q].lower(), t0[q], t1[q]) for q in range(len(txt)) if txt[q].isalpha() and not any(m.start() <= q < m.end() for m in tag.finditer(txt))]
     return y, fr, lit, jk
 
-t, sceny, linie, glosy, lit_ja = 0., {}, [], [], []
+t, sceny, linie, glosy, litery = 0., {}, [], [], {k: [] for k in ['JA', *TWARZE]}
 with ThreadPoolExecutor(6) as w: gotowe = list(w.map(kwestia, KW))
 for k, (y, fr, lit, jk) in zip(KW, gotowe):
     sceny.setdefault(k['s'], [t, 0]); od = t + k['przed']; do = od + len(y) / SR
     linie.append({'id': k['id'], 's': k['s'], 'kto': k['kto'], 'od': od, 'do': do, 'frazy': [{'t': a, 'od': od + b, 'do': od + c} for a, b, c in fr], 'jek': jk and [od + jk[0], od + jk[1]]})
-    glosy.append((od, y)); lit_ja += [(c, od + a, od + b) for c, a, b in lit] if k['kto'] == 'JA' else []
+    glosy.append((od, y)); litery.get(k['kto'], []).extend((c, od + a, od + b) for c, a, b in lit)
     t = do + k.get('po', 0); sceny[k['s']][1] = t
 RAZEM = t; N = int(np.ceil(RAZEM * SR)); mowa = np.zeros(N + SR, np.float32)
 for od, y in glosy: i = int(od * SR); mowa[i:i + len(y)] += y
@@ -98,8 +101,7 @@ class Odcinek:
         return {'komu': L[id]['od'] - .03, 'a': F(id, 1) - .03, 'b': F(id, 2) - .03, 'masz': F(id, 3) - .03, 'petla': RAZEM - .45}
     def efekty_pytania(self, Z):
         return [('swist', Z['komu'], -14, None, .01, .1), ('pop', Z['a'], -10, None, .001, .05), ('pop', Z['b'], -10, None, .001, .05), ('serce', Z['masz'], -14, RAZEM, .1, .02)]
-o = Odcinek(); sp = importlib.util.spec_from_file_location('dzwiek', OD / 'dzwiek.py'); sys.dont_write_bytecode = True; dz = importlib.util.module_from_spec(sp); sp.loader.exec_module(dz)
-Z = dz.zdarzenia(o); E = dz.efekty(o, Z)          # efekt: (plik z dzwieki/, start, głośność dB, koniec albo None, wejście, wyjście)
+o = Odcinek(); Z = dz.zdarzenia(o); E = dz.efekty(o, Z)          # efekt: (plik z dzwieki/, start, głośność dB, koniec albo None, wejście, wyjście)
 zle = [k for k in Z if not 0 <= Z[k] <= RAZEM]
 if zle: sys.exit(f'zdarzenia poza filmem: {zle}')
 brak = sorted({e[0] for e in E if not (SFX / f'{e[0]}.mp3').exists()})
@@ -121,16 +123,19 @@ for _ in range(4): wz += -15 - glosn(miks, f'volume={wz}dB,' + LIM)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'volume={wz}dB,' + LIM[:-1], '-ar', '48000', '-ac', '2', '-c:a', 'aac', '-b:a', '256k', str(MIKS)], input=miks.astype(np.float32).tobytes(), check=True)
 print(f'głośność {glosn(miks, f"volume={wz}dB," + LIM):.1f} LUFS')
 
-# ---------------------------------------------------------------- kształt ust prowadzącego w każdej klatce
-KL = int(round(RAZEM * FPS)); usta = []
+# ---------------------------------------------------------------- kształt ust w każdej klatce, osobno dla każdej postaci
+KL = int(round(RAZEM * FPS))
 OTW = {**dict.fromkeys('aąeęiy', 'a'), **dict.fromkeys('oóu', 'o'), **dict.fromkeys('mbp', '-'), **dict.fromkeys('fw', 'f')}
-for f in range(KL):
-    c = (f + .5) / FPS; z = next((q for q in lit_ja if q[1] - .02 <= c < q[2] + .02), None); i = int(c * SR); gl = rms(mowa[max(0, i - 700):i + 700])
-    s = '-' if z is None or gl < .018 else OTW.get(z[0], 'e'); usta.append('e' if s == 'a' and gl < .06 else s)
-for i in range(1, KL - 1):                                          # bez jednoklatkowych mignięć
-    if usta[i] != usta[i - 1] and usta[i] != usta[i + 1] and usta[i] != '-': usta[i] = usta[i - 1] if usta[i - 1] != '-' else usta[i + 1]
+def ksztalt(lit):
+    usta = []
+    for f in range(KL):
+        c = (f + .5) / FPS; z = next((q for q in lit if q[1] - .02 <= c < q[2] + .02), None); i = int(c * SR); gl = rms(mowa[max(0, i - 700):i + 700])
+        s = '-' if z is None or gl < .018 else OTW.get(z[0], 'e'); usta.append('e' if s == 'a' and gl < .06 else s)
+    for i in range(1, KL - 1):                                          # bez jednoklatkowych mignięć
+        if usta[i] != usta[i - 1] and usta[i] != usta[i + 1] and usta[i] != '-': usta[i] = usta[i - 1] if usta[i - 1] != '-' else usta[i + 1]
+    return ''.join(usta)
 kl = lambda s: int(round(s * FPS))
-os_ = {'fps': FPS, 'klatek': KL, 'sceny': [[kl(a), kl(b)] for a, b in sceny.values()], 'z': {k: kl(v) for k, v in Z.items()}, 'usta': ''.join(usta),
+os_ = {'fps': FPS, 'klatek': KL, 'sceny': [[kl(a), kl(b)] for a, b in sceny.values()], 'z': {k: kl(v) for k, v in Z.items()}, 'usta': ksztalt(litery['JA']), **({'twarze': {k: ksztalt(litery[k]) for k in TWARZE}} if TWARZE else {}),
        'linie': [{**l, 'od': kl(l['od']), 'do': kl(l['do']), 'jek': l['jek'] and [kl(q) for q in l['jek']], 'frazy': [{'t': q['t'], 'od': kl(q['od']), 'do': kl(q['do'])} for q in l['frazy']]} for l in linie]}
 (OD / 'os.json').write_text(json.dumps(os_, ensure_ascii=False, indent=1), 'utf8', newline='\n')
 print(f'razem {RAZEM:.1f} s, {KL} klatek'); [print(f'  scena {n}: {a:5.1f}–{b:5.1f} ({b - a:.1f} s)') for n, (a, b) in sceny.items()]

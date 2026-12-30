@@ -30,8 +30,9 @@ Dźwięku nie da się sprawdzić z kodu na słuch. Powiedz to przy oddaniu i pod
 ## Stałe elementy
 
 - **Prowadzący:** zmęczony singiel po trzydziestce, fioletowa bluza z kapturem, wory pod oczami, zarost. Rysunek w `silnik/postac.js`, nie zmieniaj go na podobieństwo prawdziwej osoby.
+- **Bohaterka:** rudobordowy kok, turkusowy sweter, kolczyki. Rysunek w `silnik/bohaterka.js`. Prowadzi odcinki opowiadane z jej strony (od odcinka 2): `narzedzia(os, {kto: 'ONA', postac: bohaterka})` i `TWARZE = ['ONA']` w `dzwiek.py`. Hasło i pytanie na końcu zostają u prowadzącego.
 - **Eksplozja to znak rozpoznawczy kanału.** Jedna na odcinek, w puencie, ciężka: `lont` i `scenaWybuchu` z `silnik/wybuch.js`. Po wybuchu jasny popiół i smugi na twarzy. Nigdy jednolicie ciemna twarz, bo kojarzy się z blackface.
-- **Głosy:** prowadzący to Jacek, wiadomości czyta Nikola, śmiertelnie poważnie. Model `eleven_v4`. Wrzask nagrywaj ze znacznikiem `[screaming in rage]`.
+- **Głosy:** prowadzący to Jacek, wiadomości kobiet i bohaterkę czyta Nikola, wiadomości facetów Kamil (`kto: 'ON'`), śmiertelnie poważnie. Model `eleven_v4`. Wrzask nagrywaj ze znacznikiem `[screaming in rage]`.
 - **Przekleństwa:** krótki jęk tylko przecina słowo („ku-jęk-rwa”), słowo zostaje słyszalne. W tym czasie na ustach pasek cenzury z sercem. W napisach „qrwa” i „ch♥j”. Robi to `skrypty/uloz.py` i `silnik/scena.js`.
 - **Aplikacja** nazywa się „cringer”: układ i kolory jak w Tinderze, własny znak zapałki. Zdjęcia profilowe zawsze rysowane, w tej samej kresce.
 - **Styl:** kreskówka, gruby kontur, drgająca kreska, nocne kolory.

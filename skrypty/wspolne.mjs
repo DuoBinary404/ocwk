@@ -6,7 +6,7 @@ export const ODCINKI = path.join(P, 'odcinki');
 export const stop = (t) => { console.error('\n' + t + '\n'); process.exit(1); };
 
 /** Głosy ElevenLabs (model eleven_v4). Inny głos rozmówczyni: dopisz go tu i użyj nazwy w polu „glos” kwestii. */
-export const GLOSY = {JA: 'fbNqWJ0FaV9a6IT2gr16', ONA: 'ykDBnRZutaXI5uM62p9r'};   // Jacek, Nikola
+export const GLOSY = {JA: 'fbNqWJ0FaV9a6IT2gr16', ONA: 'ykDBnRZutaXI5uM62p9r', ON: 'mr1ubFaLs5xVrh1EqWtc'};   // Jacek, Nikola, Kamil
 export const glosKwestii = (k) => GLOSY[k.glos ?? k.kto] ?? stop(`${k.id}: nie ma głosu „${k.glos ?? k.kto}” w skrypty/wspolne.mjs`);
 
 export const lista = () => fs.readdirSync(ODCINKI).filter((d) => /^\d+-[a-z0-9-]+$/.test(d)).sort();

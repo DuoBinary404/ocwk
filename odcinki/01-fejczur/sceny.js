@@ -4,6 +4,7 @@ import {cenzura, prowadzacy} from '../../silnik/postac';
 import {dymZGlowy, lont, scenaWybuchu, zalacznik} from '../../silnik/wybuch';
 import {kartaProwadzacego, scenaPytania} from '../../silnik/pytanie';
 import {narzedzia} from '../../silnik/scena';
+import {kaseta} from '../../silnik/przejscia';
 import {INK, KREM, O, ROZ, ZOL, dymek, ekran, io, kamera, kasia, ku, los, lustro, mi, napis, nb, pisze, sandra, skok, smiech, svg, telefon, tlo, winieta, wstrzas, zak, zarowka, zdjecie} from '../../silnik/rysunki';
 
 export {os};
@@ -25,16 +26,10 @@ const s1 = (f) => {
 };
 
 // ---------------------------------------------------------------- 2. cofka i para
-const kaseta = (f) => {
-  const p = zak((f - Z.cofka) / (Z.karta - Z.cofka), 0, 1), zr = Math.round(Math.max(0, (Z.nie + 24) * (1 - io(p)))), j = (los(f) - .5) * 26;
-  const pasy = Array.from({length: 5}, (_, i) => { const y = (los(i + Math.floor(f / 2) * 7) * 1920), h = 14 + los(i * 3 + f) * 60; return `<div style="position:absolute;left:0;right:0;top:${y.toFixed(0)}px;height:${h.toFixed(0)}px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 ${(6 + los(i + f) * 30).toFixed(0)}px,rgba(255,255,255,.08) 0 ${(40 + los(i * 9 + f) * 90).toFixed(0)}px);opacity:.55"></div>`; }).join('');
-  return `<div style="position:absolute;inset:0;filter:saturate(.55) contrast(1.12) brightness(1.1);transform:translateX(${j.toFixed(1)}px) skewX(${(j * .05).toFixed(2)}deg)">${s1(zr)}</div><div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 4px,transparent 4px 9px)"></div>${pasy}`
-    + `<div style="position:absolute;left:70px;top:236px;display:flex;align-items:center;gap:22px;font:800 64px Rubik;color:#fff;opacity:${f % 14 < 10 ? 1 : .25}"><svg width="120" height="66" viewBox="0 0 120 66"><path d="M58 4 L4 33 L58 62 Z M114 4 L60 33 L114 62 Z" fill="#fff"/></svg>COFAM</div>` + podpisy(f, {r: 118, dol: 1040});
-};
 const para = (f) => { const s = skok(f, Z.para, 10, 16), kolo = (vb, x, tl, wn) => `<div style="position:absolute;left:${x}px;top:250px;width:212px;height:212px;border-radius:50%;overflow:hidden;border:9px solid ${INK};background:${tl}"><svg width="194" height="194" viewBox="${vb}" preserveAspectRatio="xMidYMid slice">${wn}</svg></div>`;
   return `<div style="position:absolute;left:20px;right:20px;top:124px;height:810px;border-radius:30px;overflow:hidden;border:7px solid ${INK};background:linear-gradient(160deg,#FD267A,#FF6036)">${kolo('140 240 250 330', 26, '#7CCBEA', kasia)}${kolo('170 40 480 560', 246, '#5B4BC4', prowadzacy({powieki: 'pol', patrz: [-20, 10]}, 'm'))}<div style="position:absolute;left:0;right:0;top:500px;text-align:center;font:700 34px/1.3 Rubik;color:#fff">Ty i&nbsp;Kasia<br>wpadliście sobie w&nbsp;oko</div><svg width="110" height="110" viewBox="0 0 40 40" style="position:absolute;left:188px;top:398px;overflow:visible;transform:scale(${(s * (1 + .08 * Math.sin(f * .4))).toFixed(3)})"><path d="M20 35 C 4 24 3 15 7 10 C 11 5 18 6 20 13 C 22 6 29 5 33 10 C 37 15 36 24 20 35 Z" fill="#fff" ${O(3)}/></svg></div>`; };
 const s2 = (f) => {
-  if (f < Z.karta) return kaseta(f);
+  if (f < Z.karta) return kaseta(f, {od: Z.cofka, koniec: Z.karta, cofa: Z.nie + 24, kadr: s1, napis: podpisy(f, {r: 118, dol: 1040})});
   const k = Z.karta, w = mi(f, k, k + 13, 0, 1), sw = mi(f, Z.przesun, Z.przesun + 11, 0, 1, io), zar = F('2', 3) - 6, p = Z.pstryk, na = [0, 1, 6, 7, 11].includes(f - p), pop = f >= p + 14;
   const st = f < zar ? {patrz: [25, 12], brwi: [[0, 0, 0], [0, f > Z.para ? -14 : 0, 0]]} : !pop ? {powieki: 'wysoko', patrz: [-14, -14], brwi: [[0, -8, 0], [0, -10, 0]]} : {powieki: 'pol', patrz: [4, 12], brwi: [[0, 8, 0], [0, 10, 0]], glowa: [0, 8, 1]};
   return kamera(tlo('#1C1140', '#4A1B5C', '#FF4F78')

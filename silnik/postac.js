@@ -12,7 +12,7 @@ const POWIEKI = {
   gora: `<path d="M274 304 C 284 270 370 270 380 304 C 350 292 304 292 274 304 Z" fill="${SKORA}" ${O(8)}/><path d="M438 304 C 448 270 534 270 544 304 C 514 292 468 292 438 304 Z" fill="${SKORA}" ${O(8)}/>`,
   zamkniete: `<path d="M270 322 C 268 276 386 276 384 322 C 356 348 298 348 270 322 Z" fill="${SKORA}" ${O(9)}/><path d="M434 322 C 432 276 550 276 548 322 C 520 348 462 348 434 322 Z" fill="${SKORA}" ${O(9)}/>`,
 };
-const oczy = (dx, dy, powieki, zr) => powieki === 'zamkniete' ? POWIEKI.zamkniete : `<ellipse cx="327" cy="326" rx="56" ry="45" fill="#FFF9F0" ${O(9)}/><ellipse cx="491" cy="326" rx="56" ry="45" fill="#FFF9F0" ${O(9)}/>
+export const oczy = (dx, dy, powieki, zr) => powieki === 'zamkniete' ? POWIEKI.zamkniete : `<ellipse cx="327" cy="326" rx="56" ry="45" fill="#FFF9F0" ${O(9)}/><ellipse cx="491" cy="326" rx="56" ry="45" fill="#FFF9F0" ${O(9)}/>
   <circle cx="${327 + dx}" cy="${326 + dy}" r="${zr}" fill="${INK}"/><circle cx="${491 + dx}" cy="${326 + dy}" r="${zr}" fill="${INK}"/><circle cx="${333 + dx}" cy="${320 + dy}" r="5" fill="#fff"/><circle cx="${497 + dx}" cy="${320 + dy}" r="5" fill="#fff"/>${POWIEKI[powieki]}`;
 const BREW_L = 'M258 262 C 290 244 340 246 382 266 L 378 284 C 340 268 292 268 262 284 Z', BREW_P = 'M434 236 C 470 206 524 206 560 234 L 554 252 C 520 230 474 232 440 256 Z';
 
@@ -22,7 +22,7 @@ const krzyk = `<path d="M334 500 C 372 470 446 468 484 494 C 496 540 460 570 410
 // ryk: szczęka opada poniżej brody, widać oba rzędy zębów
 const ryk = (h) => `<path d="M286 470 C 280 ${560 + h * .5} 330 ${600 + h} 410 ${602 + h} C 490 ${600 + h} 540 ${560 + h * .5} 534 470 Z" fill="#8D5B5E" ${O(12)}/><path d="M314 474 C 360 446 464 446 508 472 C 526 ${540 + h * .5} 482 ${574 + h} 410 ${576 + h} C 338 ${574 + h} 296 ${540 + h * .5} 314 474 Z" ${wnetrze} ${O(11)}/><path d="M326 474 C 368 454 456 454 498 473 L 490 504 C 452 490 372 490 336 505 Z" ${zeby} ${O(5)}/><path d="M372 462 V 492 M 412 459 V 489 M 452 462 V 492" ${O(4)}/><path d="M346 ${552 + h} C 372 ${512 + h * .8} 450 ${512 + h * .8} 474 ${552 + h} C 452 ${566 + h} 372 ${566 + h} 346 ${552 + h} Z" ${jezyk} ${O(5)}/>`;
 const sk = (x, sx, sy) => `<g transform="translate(412 506) scale(${sx} ${sy}) translate(-412 -506)">${x}</g>`;
-const USTA = {
+export const USTA = {
   spokoj: {
     '-': `<path d="M348 516 C 384 498 434 498 476 506" fill="none" ${O(11)}/><path d="M392 536 C 406 531 424 531 436 535" fill="none" ${O(6)}/>`,
     a: sk(mow, .96, 1.38), e: mow, f: sk(mow, .92, .62),
@@ -40,13 +40,13 @@ const USTA = {
 };
 /** Pasek cenzury na ustach w czasie jęku. */
 export const cenzura = (x, y, w, h, o = -5) => `<g transform="rotate(${o} ${x + w / 2} ${y + h / 2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h * .2}" fill="${INK}" stroke="#FF5C7C" stroke-width="${h * .09}"/><path transform="translate(${x + w / 2} ${y + h * .52}) scale(${h / 110})" d="M0 34 C -48 4 -44 -30 -20 -32 C -8 -33 -2 -26 0 -16 C 2 -26 8 -33 20 -32 C 44 -30 48 4 0 34 Z" fill="#FF5C7C"/></g>`;
-const POT = `<path d="M600 182 C 618 208 624 226 616 240 C 607 254 588 250 586 232 C 585 218 594 202 600 182 Z" fill="#9FD8F2" ${O(8)}/>`;
+export const POT = `<path d="M600 182 C 618 208 624 226 616 240 C 607 254 588 250 586 232 C 585 218 594 202 600 182 Z" fill="#9FD8F2" ${O(8)}/>`;
 
 const miks = (a, b, t) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('').toUpperCase();
-const CIALO = ['#F6B791', '#EDAA84', '#D98F72', '#E39C7B', '#D99572', '#A5604F', '#F2A07E', '#8D5B5E', '#FF9DA6'], UBRANIE = ['#6C62B0', '#4C4380', '#FF7A9A', '#FFF1E0', '#43264A', '#7D4A80'];
-const barwa = (s, lista, kol, t) => lista.reduce((q, c) => q.replaceAll(c, miks(c, kol, t)), s);
-const ZYLY = `<path d="M300 238 C 312 222 306 208 322 196 M 312 214 L 298 204 M 520 214 C 510 200 522 188 514 172 M 516 192 L 532 184" fill="none" stroke="#8E1020" stroke-width="9" stroke-linecap="round"/><path d="M278 330 L 298 326 M 282 344 L 300 336 M 374 340 L 358 334 M 442 340 L 460 334 M 540 330 L 520 326 M 536 344 L 518 336" stroke="#D9202E" stroke-width="5" stroke-linecap="round"/>`;
-const SADZA = `<g fill="#4B4357" opacity=".62"><path d="M262 404 C 284 396 316 408 326 424 C 312 430 316 442 296 440 C 278 452 262 432 254 420 Z M 500 400 C 522 398 548 388 560 398 C 556 424 540 446 520 444 C 512 436 494 430 500 400 Z M 392 398 C 404 390 426 392 428 404 C 420 416 400 416 392 398 Z M 300 520 C 322 516 340 536 330 552 C 316 560 300 544 300 520 Z M 474 540 C 490 526 512 520 516 534 C 508 552 484 566 474 540 Z"/></g>`;
+export const CIALO = ['#F6B791', '#EDAA84', '#D98F72', '#E39C7B', '#D99572', '#A5604F', '#F2A07E', '#8D5B5E', '#FF9DA6'], UBRANIE = ['#6C62B0', '#4C4380', '#FF7A9A', '#FFF1E0', '#43264A', '#7D4A80'];
+export const barwa = (s, lista, kol, t) => lista.reduce((q, c) => q.replaceAll(c, miks(c, kol, t)), s);
+export const ZYLY = `<path d="M300 238 C 312 222 306 208 322 196 M 312 214 L 298 204 M 520 214 C 510 200 522 188 514 172 M 516 192 L 532 184" fill="none" stroke="#8E1020" stroke-width="9" stroke-linecap="round"/><path d="M278 330 L 298 326 M 282 344 L 300 336 M 374 340 L 358 334 M 442 340 L 460 334 M 540 330 L 520 326 M 536 344 L 518 336" stroke="#D9202E" stroke-width="5" stroke-linecap="round"/>`;
+export const SADZA = `<g fill="#4B4357" opacity=".62"><path d="M262 404 C 284 396 316 408 326 424 C 312 430 316 442 296 440 C 278 452 262 432 254 420 Z M 500 400 C 522 398 548 388 560 398 C 556 424 540 446 520 444 C 512 436 494 430 500 400 Z M 392 398 C 404 390 426 392 428 404 C 420 416 400 416 392 398 Z M 300 520 C 322 516 340 536 330 552 C 316 560 300 544 300 520 Z M 474 540 C 490 526 512 520 516 534 C 508 552 484 566 474 540 Z"/></g>`;
 const POPIOL = `<path d="M232 322 C 214 250 214 190 258 150 L 246 96 L 292 122 L 300 52 L 346 104 L 380 26 L 412 98 L 458 34 L 474 106 L 530 66 L 528 128 L 584 112 L 566 170 C 600 210 600 270 582 326 C 570 298 566 262 548 232 C 530 244 512 222 512 222 C 500 238 474 240 462 224 C 446 246 414 246 402 226 C 384 248 352 246 342 226 C 326 246 300 246 290 234 C 262 262 256 294 250 330 Z" fill="#241A2C" ${O(12)}/>`;
 
 /** st: {nastroj, glos, powieki, patrz:[x,y], zr, brwi:[[x,y,obrot],[x,y,obrot]], glowa:[x,y,obrot], oddech, pot, cenz} */

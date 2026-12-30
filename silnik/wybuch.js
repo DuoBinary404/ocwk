@@ -69,7 +69,7 @@ const wielkosc = (t) => Math.min(128, 960 / (t.length * .75));
  * rekwizyty: (f, starty fraz) => html nad prowadzącym. koniec: ostatnia klatka sceny.
  */
 export const scenaWybuchu = (n, f, {id, napisy, koniec, rekwizyty = () => ''}) => {
-  const {Z, L, os, host} = n, G = GDZIE, b = Z.bum, k = f - b, l = L[id], fr = l.frazy.map((q) => q.od), g = os.usta[f] ?? '-', gx = 540, gy = G.y + 120;
+  const {Z, L, usta, host} = n, G = GDZIE, b = Z.bum, k = f - b, l = L[id], fr = l.frazy.map((q) => q.od), g = usta[f] ?? '-', gx = 540, gy = G.y + 120;
   if (f >= Z.zgasl) {                                                    // cisza po wybuchu
     const m = f - Z.zgasl, mr = [9, 10, 14, 15].includes(m), st = {powieki: mr ? 'zamkniete' : 'gora', zr: 13, patrz: m < 20 ? [0, 4] : [4, 10], brwi: [[0, -8, -6], [0, -4, 6]], sadza: 1, glowa: [0, mi(f, Z.zgasl, Z.zgasl + 8, -20, 6), 0]};
     return kamera(tlo('#0B0714', '#2A1622', '#8A3A24', 540, 1250, .5) + dymZGlowy(f, 540, G.y + 110, mi(f, Z.zgasl, Z.zgasl + 7, .2, 1)) + host(f, st, {...G, id: 'w'}) + iskry(f, 9) + winieta(.7) + `<div style="position:absolute;inset:0;background:#EDE6F2;opacity:${(.75 * Math.exp(-m / 4)).toFixed(3)}"></div>`, {s: 1.1 - mi(f, Z.zgasl, koniec, 0, .1, (x) => x), oy: 1000});

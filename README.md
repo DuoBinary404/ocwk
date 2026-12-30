@@ -54,6 +54,9 @@ Pierwsze uruchomienie: `npm ci`. Przeglądarkę do renderowania Remotion pobiera
 ```
 silnik/      wspólne dla wszystkich odcinków
   postac.js    prowadzący: miny, usta, popiół, pasek cenzury
+  bohaterka.js bohaterka: te same miny i usta, do tego okulary i filtr z psem
+  norbert.js   Norbert z odcinka 2, w odcinku 3 kolega z autem
+  przejscia.js kaseta „Cofnijmy się”
   rysunki.js   dymki, napisy, telefon z „cringerem”, tła, ruch, kamera
   wybuch.js    eksplozja, znak rozpoznawczy kanału
   pytanie.js   zakończenie „Komu tu odwaliło?” z pętlą
